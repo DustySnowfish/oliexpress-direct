@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.DS_Store
+.software-house/
+.codex/
+.agents/
+npm-debug.log*

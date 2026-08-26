@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "OliExpress Direct",
+  "version": "0.3.1",
+  "description": "A cleaner way to use AliExpress: strips popups and overlays, adds named shortlists with running totals, per-part price comparison, and a shareable public link.",
+  "permissions": ["storage", "activeTab", "clipboardWrite"],
+  "host_permissions": [
+    "*://*.aliexpress.com/*",
+    "*://*.aliexpress.us/*",
+    "*://*.aliexpress.ru/*",
+    "https://paste.rs/*",
+    "https://dpaste.org/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "OliExpress Direct",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.aliexpress.com/*",
+        "*://*.aliexpress.us/*",
+        "*://*.aliexpress.ru/*"
+      ],
+      "css": ["src/declutter.css", "src/panel.css"],
+      "js": ["src/common.js", "src/declutter.js", "src/wishlist.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["*://*.aliexpress.com/*", "*://*.aliexpress.us/*", "*://*.aliexpress.ru/*"]
+    }
+  ]
+}

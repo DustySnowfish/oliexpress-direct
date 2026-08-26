@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="head">
+    <div class="brand"><span class="logo">OE</span> OliExpress <b>Direct</b></div>
+    <div class="tabs">
+      <button class="tab tab--on" data-tab="lists">Lists</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+  </div>
+
+  <!-- LISTS TAB -->
+  <div id="pane-lists">
+    <div class="card">
+      <div class="row toggle-row">
+        <div>
+          <div class="row-title">Clean mode</div>
+          <div class="row-sub">Strip popups, overlays and app nags</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="declutter-toggle"><span class="slider"></span></label>
+      </div>
+      <div class="row btn-row">
+        <button class="mini" id="zap-btn">Zap an element</button>
+        <button class="mini ghost" id="reset-zap-btn">Reset zapped</button>
+      </div>
+      <div class="hint" id="zap-hint">Zap mode lets you click any leftover clutter to hide it. Remembered per site.</div>
+    </div>
+
+    <div class="card">
+      <div class="wl-head">
+        <select id="list-select" class="select select--list" aria-label="Active list"></select>
+        <button class="mini ghost" id="new-list">New</button>
+      </div>
+      <div class="count" id="wl-count" style="margin-top:8px">0 items</div>
+      <div class="total-row"><span>Running total</span><span class="total" id="wl-total">—</span></div>
+      <div class="wl-list" id="wl-list"></div>
+      <button class="mini primary wide" id="add-current">Add current AliExpress page</button>
+    </div>
+
+    <div class="card">
+      <div class="row-title" style="margin-bottom:8px">Share this list</div>
+      <button class="mini wide" id="share-link">Create public share link</button>
+      <button class="mini wide" id="save-html">Save as HTML page</button>
+      <button class="mini wide" id="copy-email">Copy as email list</button>
+      <div class="hint"><b>Heads up:</b> the share link is a public paste made without an account - anyone with the link can view it. Use caution with sensitive lists. HTML and email stay on your device.</div>
+    </div>
+  </div>
+
+  <!-- SETTINGS TAB -->
+  <div id="pane-settings" hidden>
+    <div class="card">
+      <div class="row-title" style="margin-bottom:8px">Appearance</div>
+      <div class="seg" id="theme-seg">
+        <button class="seg-btn" data-theme="system">System</button>
+        <button class="seg-btn" data-theme="light">Light</button>
+        <button class="seg-btn" data-theme="dark">Dark</button>
+      </div>
+      <div class="row ccy-row">
+        <div class="row-title">Default currency</div>
+        <select id="ccy-select" class="select"></select>
+      </div>
+      <div class="hint">Used for prices you type, so you only enter the number.</div>
+    </div>
+
+    <div class="card">
+      <div class="row-title" style="margin-bottom:10px">List colours</div>
+      <div id="colour-lists"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-title" style="margin-bottom:6px">Sharing</div>
+      <div class="hint">Public share links are created through a free, no-account paste service (paste.rs, falling back to dpaste.org). They are public by design - do not share sensitive lists. Nothing is uploaded until you press "Create public share link".</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span id="status"></span>
+    <a href="#" id="open-ali">Go to AliExpress</a>
+  </div>
+
+  <script src="src/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

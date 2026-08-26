@@ -1,0 +1,63 @@
+/* OliExpress Direct - declutter stylesheet.
+   Conservative, curated hides for common AliExpress nuisances.
+   The JS engine handles the dynamic/unknown overlays; this covers stable offenders.
+   All rules are scoped to run only when <html> has the oe-declutter flag. */
+
+html.oe-declutter body {
+  /* never let a popup lock scrolling */
+  overflow: auto !important;
+}
+
+/* App-install / "open in app" nag bars and floating buttons */
+html.oe-declutter [class*="app-download"],
+html.oe-declutter [class*="AppDownload"],
+html.oe-declutter [class*="download-app"],
+html.oe-declutter [class*="open-in-app"],
+html.oe-declutter [class*="app-guide"],
+html.oe-declutter [class*="smart-banner"],
+html.oe-declutter [id*="smart-banner"] {
+  display: none !important;
+}
+
+/* Sticky coupon / spin-to-win / floating promo widgets that hug the viewport edges */
+html.oe-declutter [class*="coupon-float"],
+html.oe-declutter [class*="float-coupon"],
+html.oe-declutter [class*="spin-"],
+html.oe-declutter [class*="lottery"],
+html.oe-declutter [class*="red-packet"],
+html.oe-declutter [class*="redpacket"],
+html.oe-declutter [class*="welfare"] {
+  display: none !important;
+}
+
+/* Full-screen loading/splash veils that sometimes linger */
+html.oe-declutter [class*="loading-mask"],
+html.oe-declutter [class*="global-mask"],
+html.oe-declutter [class*="page-mask"] {
+  display: none !important;
+}
+
+/* Generic modal backdrops (semi-transparent full-screen veils). Kept last and
+   intentionally narrow: only elements that are clearly a dimming layer. */
+html.oe-declutter .next-overlay-backdrop,
+html.oe-declutter .comet-modal-mask,
+html.oe-declutter [class*="Modal--mask"],
+html.oe-declutter [class*="dialog-mask"] {
+  display: none !important;
+}
+
+/* Elements the user has zapped get this class from declutter.js */
+.oe-zapped {
+  display: none !important;
+}
+
+/* Zap-picker highlight */
+.oe-zap-highlight {
+  outline: 2px solid #ff4747 !important;
+  outline-offset: -2px !important;
+  background: rgba(255, 71, 71, 0.12) !important;
+  cursor: crosshair !important;
+}
+html.oe-zapping * {
+  cursor: crosshair !important;
+}

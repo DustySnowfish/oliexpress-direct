@@ -1,0 +1,16 @@
+{
+  "name": "oliexpress-direct",
+  "version": "0.3.1",
+  "private": true,
+  "description": "A calmer AliExpress browsing and shortlist extension for Chromium browsers.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate.mjs && node --test",
+    "package": "node scripts/package.mjs",
+    "verify-tag": "node scripts/verify-tag.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
